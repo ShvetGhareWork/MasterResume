@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
+import Navbar from "@/components/Navbar";
 import { MasterResumeSchema, type MasterResume } from "@/lib/schema";
 
 export default function ResumeEditorPage() {
@@ -44,7 +44,7 @@ export default function ResumeEditorPage() {
       }
       setResume(body);
       setRawJson(JSON.stringify(body, null, 2));
-      setStatus({ type: "ok", text: "Saved master-resume.json successfully." });
+      setStatus({ type: "ok", text: "Saved data/master-resume.json successfully." });
     } catch (err) {
       setStatus({
         type: "err",
@@ -71,147 +71,198 @@ export default function ResumeEditorPage() {
     }
   }
 
-  if (loading) {
-    return (
-      <main className="mx-auto max-w-5xl px-6 py-12 text-sm text-zinc-500">
-        Loading master resume...
-      </main>
-    );
-  }
-
-  if (!resume) {
-    return (
-      <main className="mx-auto max-w-5xl px-6 py-12 text-sm text-red-600">
-        {status?.text || "Unable to load master resume."}
-      </main>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900">
-      <header className="border-b border-zinc-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <Navbar />
+
+      <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:py-8">
+        {/* Toolbar */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-xs">
           <div>
-            <h1 className="text-lg font-semibold text-zinc-900">Edit Master Resume</h1>
-            <p className="text-xs text-zinc-500">
-              Updates <code className="rounded bg-zinc-100 px-1">data/master-resume.json</code>
+            <h1 className="text-base font-semibold tracking-tight text-slate-900 sm:text-lg">
+              Master Resume Editor
+            </h1>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Source of truth in{" "}
+              <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-700">
+                data/master-resume.json
+              </code>
             </p>
           </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                if (!jsonMode) {
-                  setRawJson(JSON.stringify(resume, null, 2));
-                } else {
-                  try {
-                    setResume(MasterResumeSchema.parse(JSON.parse(rawJson)));
-                  } catch {
-                    // keep current resume if JSON is mid-edit
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100/80 p-1">
+              <button
+                type="button"
+                onClick={() => {
+                  if (jsonMode) {
+                    try {
+                      setResume(MasterResumeSchema.parse(JSON.parse(rawJson)));
+                      setStatus(null);
+                    } catch {
+                      // keep existing form state if raw JSON is invalid
+                    }
+                    setJsonMode(false);
                   }
-                }
-                setJsonMode(!jsonMode);
-              }}
-              className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
-            >
-              {jsonMode ? "Switch to Form View" : "Switch to Raw JSON"}
-            </button>
+                }}
+                className={`rounded-md px-3 py-1 text-xs font-medium transition ${
+                  !jsonMode
+                    ? "bg-white text-slate-900 shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                Form View
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!jsonMode && resume) {
+                    setRawJson(JSON.stringify(resume, null, 2));
+                    setJsonMode(true);
+                  }
+                }}
+                className={`rounded-md px-3 py-1 text-xs font-medium transition ${
+                  jsonMode
+                    ? "bg-white text-slate-900 shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                Raw JSON
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={handleSaveClick}
-              disabled={saving}
-              className="rounded-md bg-zinc-900 px-4 py-1.5 text-xs font-medium text-white hover:bg-zinc-700 disabled:opacity-50"
+              disabled={saving || loading}
+              className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-indigo-600 disabled:opacity-50"
             >
               {saving ? "Saving..." : "Save Changes"}
             </button>
-            <Link
-              href="/"
-              className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
-            >
-              Back to Tailor
-            </Link>
           </div>
         </div>
-      </header>
 
-      <main className="mx-auto max-w-5xl px-6 py-6">
         {status && (
           <div
-            className={`mb-4 rounded-md border px-4 py-2.5 text-xs ${
+            className={`mb-5 rounded-xl border px-4 py-3 text-xs font-medium ${
               status.type === "ok"
                 ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                : "border-red-200 bg-red-50 text-red-700"
+                : "border-rose-200 bg-rose-50 text-rose-700"
             }`}
           >
             {status.text}
           </div>
         )}
 
-        {jsonMode ? (
+        {loading ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
+            Loading master resume...
+          </div>
+        ) : !resume ? (
+          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700">
+            {status?.text || "Unable to load master resume."}
+          </div>
+        ) : jsonMode ? (
           <textarea
             value={rawJson}
             onChange={(e) => setRawJson(e.target.value)}
-            rows={34}
+            rows={32}
             spellCheck={false}
-            className="w-full rounded-xl border border-zinc-300 bg-white p-4 font-mono text-xs leading-relaxed text-zinc-800 focus:border-zinc-900 focus:outline-none"
+            className="w-full rounded-2xl border border-slate-200 bg-white p-5 font-mono text-xs leading-relaxed text-slate-800 shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15"
           />
         ) : (
           <div className="flex flex-col gap-6">
             {/* Basics & Summary */}
-            <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
-              <h2 className="mb-3 text-sm font-semibold text-zinc-900">Basics & Summary</h2>
+            <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+              <h2 className="mb-4 text-sm font-semibold text-slate-900">
+                Basics &amp; Summary
+              </h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <input
-                  value={resume.basics.name}
-                  onChange={(e) =>
-                    setResume({ ...resume, basics: { ...resume.basics, name: e.target.value } })
-                  }
-                  placeholder="Full Name"
-                  className="rounded-md border border-zinc-300 px-3 py-2 text-sm"
-                />
-                <input
-                  value={resume.basics.email}
-                  onChange={(e) =>
-                    setResume({ ...resume, basics: { ...resume.basics, email: e.target.value } })
-                  }
-                  placeholder="Email"
-                  className="rounded-md border border-zinc-300 px-3 py-2 text-sm"
-                />
-                <input
-                  value={resume.basics.phone}
-                  onChange={(e) =>
-                    setResume({ ...resume, basics: { ...resume.basics, phone: e.target.value } })
-                  }
-                  placeholder="Phone"
-                  className="rounded-md border border-zinc-300 px-3 py-2 text-sm"
-                />
-                <input
-                  value={resume.basics.location ?? ""}
-                  onChange={(e) =>
-                    setResume({
-                      ...resume,
-                      basics: { ...resume.basics, location: e.target.value },
-                    })
-                  }
-                  placeholder="Location"
-                  className="rounded-md border border-zinc-300 px-3 py-2 text-sm"
+                <div>
+                  <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                    Full Name
+                  </label>
+                  <input
+                    value={resume.basics.name}
+                    onChange={(e) =>
+                      setResume({
+                        ...resume,
+                        basics: { ...resume.basics, name: e.target.value },
+                      })
+                    }
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm focus:border-indigo-500 focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                    Email
+                  </label>
+                  <input
+                    value={resume.basics.email}
+                    onChange={(e) =>
+                      setResume({
+                        ...resume,
+                        basics: { ...resume.basics, email: e.target.value },
+                      })
+                    }
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm focus:border-indigo-500 focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                    Phone
+                  </label>
+                  <input
+                    value={resume.basics.phone}
+                    onChange={(e) =>
+                      setResume({
+                        ...resume,
+                        basics: { ...resume.basics, phone: e.target.value },
+                      })
+                    }
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm focus:border-indigo-500 focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                    Location
+                  </label>
+                  <input
+                    value={resume.basics.location ?? ""}
+                    onChange={(e) =>
+                      setResume({
+                        ...resume,
+                        basics: { ...resume.basics, location: e.target.value },
+                      })
+                    }
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm focus:border-indigo-500 focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+              <div className="mt-3">
+                <label className="mb-1 block text-[11px] font-medium text-slate-500">
+                  Summary
+                </label>
+                <textarea
+                  value={resume.summary ?? ""}
+                  onChange={(e) => setResume({ ...resume, summary: e.target.value })}
+                  rows={3}
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50/50 p-3 text-sm leading-relaxed focus:border-indigo-500 focus:bg-white focus:outline-none"
                 />
               </div>
-              <textarea
-                value={resume.summary ?? ""}
-                onChange={(e) => setResume({ ...resume, summary: e.target.value })}
-                rows={3}
-                placeholder="Professional summary..."
-                className="mt-3 w-full rounded-md border border-zinc-300 p-3 text-sm"
-              />
             </section>
 
             {/* Skills */}
-            <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
-              <h2 className="mb-3 text-sm font-semibold text-zinc-900">Skills by Category</h2>
+            <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+              <h2 className="mb-4 text-sm font-semibold text-slate-900">
+                Skills by Category
+              </h2>
               <div className="flex flex-col gap-3">
                 {resume.skills.map((cat, idx) => (
-                  <div key={cat.category + idx} className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  <div
+                    key={cat.category + idx}
+                    className="grid grid-cols-1 gap-2 sm:grid-cols-3"
+                  >
                     <input
                       value={cat.category}
                       onChange={(e) => {
@@ -219,7 +270,7 @@ export default function ResumeEditorPage() {
                         next[idx] = { ...cat, category: e.target.value };
                         setResume({ ...resume, skills: next });
                       }}
-                      className="rounded-md border border-zinc-300 px-3 py-2 text-xs font-medium"
+                      className="rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs font-semibold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none"
                     />
                     <input
                       value={cat.items.join(", ")}
@@ -234,7 +285,7 @@ export default function ResumeEditorPage() {
                         };
                         setResume({ ...resume, skills: next });
                       }}
-                      className="sm:col-span-2 rounded-md border border-zinc-300 px-3 py-2 text-xs"
+                      className="sm:col-span-2 rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none"
                     />
                   </div>
                 ))}
@@ -242,17 +293,22 @@ export default function ResumeEditorPage() {
             </section>
 
             {/* Projects & Bullet Variants */}
-            <section className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
-              <h2 className="mb-3 text-sm font-semibold text-zinc-900">
-                Projects & Bullet Variants
-              </h2>
+            <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-sm font-semibold text-slate-900">
+                  Projects &amp; Bullet Variants
+                </h2>
+                <span className="text-xs text-slate-400">
+                  Add multiple quantified bullets per project for better tailoring
+                </span>
+              </div>
               <div className="flex flex-col gap-5">
                 {resume.projects.map((proj, pIdx) => (
                   <div
                     key={proj.id}
-                    className="rounded-lg border border-zinc-200 bg-zinc-50 p-4"
+                    className="rounded-xl border border-slate-200 bg-slate-50/60 p-4"
                   >
-                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                       <input
                         value={proj.name}
                         onChange={(e) => {
@@ -260,10 +316,13 @@ export default function ResumeEditorPage() {
                           next[pIdx] = { ...proj, name: e.target.value };
                           setResume({ ...resume, projects: next });
                         }}
-                        className="flex-1 rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm font-semibold"
+                        className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:outline-none"
                       />
-                      <span className="text-[11px] font-mono text-zinc-500">{proj.id}</span>
+                      <span className="rounded bg-slate-200/70 px-2 py-0.5 font-mono text-[11px] text-slate-600">
+                        {proj.id}
+                      </span>
                     </div>
+
                     <input
                       value={proj.tech.join(", ")}
                       onChange={(e) => {
@@ -278,12 +337,13 @@ export default function ResumeEditorPage() {
                         setResume({ ...resume, projects: next });
                       }}
                       placeholder="Tech stack (comma-separated)"
-                      className="mb-3 w-full rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs"
+                      className="mb-3 w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none"
                     />
+
                     <div className="flex flex-col gap-2">
                       {proj.bullets.map((b, bIdx) => (
                         <div key={b.id} className="flex items-start gap-2">
-                          <span className="mt-2 font-mono text-[10px] text-zinc-400">
+                          <span className="mt-2 shrink-0 font-mono text-[10px] text-slate-400">
                             {b.id}
                           </span>
                           <textarea
@@ -296,11 +356,46 @@ export default function ResumeEditorPage() {
                               nextProjs[pIdx] = { ...proj, bullets: nextBullets };
                               setResume({ ...resume, projects: nextProjs });
                             }}
-                            className="flex-1 rounded-md border border-zinc-300 bg-white p-2 text-xs leading-relaxed"
+                            className="flex-1 rounded-lg border border-slate-200 bg-white p-2.5 text-xs leading-relaxed text-slate-800 focus:border-indigo-500 focus:outline-none"
                           />
+                          {proj.bullets.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const nextProjs = [...resume.projects];
+                                nextProjs[pIdx] = {
+                                  ...proj,
+                                  bullets: proj.bullets.filter((_, i) => i !== bIdx),
+                                };
+                                setResume({ ...resume, projects: nextProjs });
+                              }}
+                              className="mt-1.5 rounded px-1.5 py-0.5 text-xs text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+                              title="Remove bullet"
+                            >
+                              ×
+                            </button>
+                          )}
                         </div>
                       ))}
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const nextProjs = [...resume.projects];
+                        const newId = `${proj.id}-b${proj.bullets.length + 1}-${Date.now()
+                          .toString()
+                          .slice(-3)}`;
+                        nextProjs[pIdx] = {
+                          ...proj,
+                          bullets: [...proj.bullets, { id: newId, text: "" }],
+                        };
+                        setResume({ ...resume, projects: nextProjs });
+                      }}
+                      className="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+                    >
+                      + Add Bullet Variant
+                    </button>
                   </div>
                 ))}
               </div>
