@@ -1,0 +1,199 @@
+{
+  "basics": {
+    "name": "SHVET GHARE",
+    "email": "ghareshvet2006@gmail.com",
+    "phone": "7249832504",
+    "location": "Nallasopara (W), Mumbai",
+    "links": [
+      { "label": "linkedin.com/in/shvetghare", "url": "https://linkedin.com/in/shvetghare1234" },
+      { "label": "github.com/shvetghare", "url": "https://github.com/shvetgharework" },
+      { "label": "leetcode.com/u/notshvet-exe", "url": "https://leetcode.com/u/notshvet-exe" },
+      { "label": "codeforces.com/profile/notshvet.exe", "url": "https://codeforces.com/profile/notshvet.exe" },
+      { "label": "shvet.vercel.app", "url": "https://shvet.vercel.app" }
+    ]
+  },
+  "summary": "Backend-focused final-year Computer Engineering student who builds distributed, concurrent and fault-tolerant systems using Java, Spring Boot, Kafka, Redis and Kubernetes. Experienced in taking projects from design to deployment and in leading teams to deliver them.",
+  "skills": [
+  { "category": "Languages", "items": ["Java", "Python", "JavaScript", "TypeScript", "SQL"] },
+  { "category": "Frameworks & Libraries", "items": ["Spring Boot", "Spring Cloud", "Spring Security", "Spring Batch", "Spring Expression Language (SpEL)", "Node.js", "React.js", "Next.js", "FastAPI", "LangChain"] },
+  { "category": "Frontend", "items": ["HTML/CSS"] },
+  { "category": "Databases & Messaging", "items": ["PostgreSQL", "MongoDB", "Redis", "Apache Kafka", "SQLite"] },
+  { "category": "Cloud & DevOps", "items": ["AWS (EC2, S3, IAM, Route 53)", "Docker", "Kubernetes", "GitHub Actions", "Prometheus", "Grafana", "Zipkin"] },
+  { "category": "APIs & Auth", "items": ["RESTful API Design", "JWT"] },
+  { "category": "Tools", "items": ["Git", "GitHub", "Postman", "Maven"] }
+],
+  "experience": [
+    {
+      "id": "exp-eduable",
+      "company": "EduAble",
+      "role": "Full-Stack Developer & Project Lead",
+      "subtitle": "Accessibility-First LMS · Next.js, Node.js, MongoDB, FFmpeg, n8n, Google Cloud Storage",
+      "startDate": "Feb 2026",
+      "endDate": "Present",
+      "bullets": [
+        {
+          "id": "edu-b1",
+          "text": "Reduced caption setup time by approximately 80% by engineering an automated pipeline — n8n webhooks + FFmpeg — that extracts audio and generates SRT subtitle files on every upload, eliminating all manual captioning effort."
+        },
+        {
+          "id": "edu-b2",
+          "text": "Designed and deployed a full-stack LMS serving students across 3 disability categories (visual, hearing, cognitive), featuring accessible video streaming, AI-generated transcripts, and JWT-secured authentication — reducing content accessibility barriers for 100+ users."
+        },
+        {
+          "id": "edu-b3",
+          "text": "Awarded 1st Place at CODE AUTOMATA VER. 2.0 (CSMIT Panvel) among 20+ competing teams, recognized for technical innovation in AI-driven accessibility and real-world social impact."
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-medicore",
+      "name": "Medicore — Self-Healing Microservices Architecture with ML-Driven Anomaly Detection (In Development)",
+      "tech": ["Kubernetes", "Apache Kafka", "Prometheus", "Python"],
+      "url": "https://github.com/ShvetGhareWork/Self-Healing-Microservice-Architecture",
+      "date": "2026 – Present",
+      "bullets": [
+        {
+          "id": "med-b1",
+          "text": "Building a self-healing microservices platform for a hospital system on Kubernetes, with Kafka event streaming and Prometheus monitoring; implemented the admin and clinical services and designed an automated control loop for failure detection and remediation."
+        },
+        {
+          "id": "med-b2",
+          "text": "Developed a Python ML anomaly-detection module for service metrics; planning chaos-testing-based resilience validation, with the documentation in progress."
+        }
+      ]
+    },
+    {
+      "id": "proj-ticketizer",
+      "name": "Ticketizer — Distributed High-Concurrency Booking Engine",
+      "tech": ["Java 21", "Spring Boot", "Next.js 15", "Redis", "Apache Kafka", "PostgreSQL"],
+      "url": "https://github.com/ShvetGhareWork/Ticketizer",
+      "date": "Jun 2026 – Present",
+      "bullets": [
+        {
+          "id": "tkt-b1",
+          "text": "Architected a distributed seat reservation engine using Redis with atomic Lua scripts for locking, achieving zero overselling across 10,000+ simultaneous booking requests."
+        },
+        {
+          "id": "tkt-b2",
+          "text": "Built a Kafka event pipeline that absorbs write bursts of 10,000+ events/second while keeping PostgreSQL fully available; secured payment webhooks with HMAC-SHA256 validation."
+        }
+      ]
+    },
+    {
+      "id": "proj-atlas",
+      "name": "Atlas — Inventory & Supply Chain Microservices Platform",
+      "tech": ["Java", "Spring Boot", "Apache Kafka", "PostgreSQL", "Docker", "Zipkin", "Prometheus", "Grafana", "GitHub Actions"],
+      "url": "https://github.com/ShvetGhareWork/Atlas",
+      "date": "Apr 2026 – May 2026",
+      "bullets": [
+        {
+          "id": "atl-b1",
+          "text": "Engineered 5 microservices (API Gateway, Identity, Inventory, Order, AI Optimizer) implementing the SAGA pattern, Kafka multi-broker high availability, and Optimistic Locking for distributed transaction consistency."
+        },
+        {
+          "id": "atl-b2",
+          "text": "Added distributed tracing (Zipkin) and metrics (Prometheus, Grafana) across all 5 services, and automated Docker deployments with GitHub Actions CI/CD."
+        }
+      ]
+    },
+    {
+      "id": "proj-sonance",
+      "name": "Sonance — Keyless Cinematic Desktop Music Player",
+      "tech": ["Java 21", "Spring Boot", "React", "TypeScript", "Electron", "SQLite"],
+      "url": "https://github.com/ShvetGhareWork/Sonance",
+      "date": "Oct 2026",
+      "bullets": [
+        {
+          "id": "son-b1",
+          "text": "Built a Windows desktop music player with a Java 21 Spring Boot backend that streams audio without API keys, using an HTTP Range proxy for seeking and automatic stream URL recovery with a yt-dlp fallback, secured by a random 256-bit local token generated on every launch."
+        },
+        {
+          "id": "son-b2",
+          "text": "Implemented Spotify and YouTube playlist import with real-time SSE progress and a fuzzy-scoring song matcher, plus synced lyrics and persistent app state in SQLite with Flyway migrations."
+        }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert-1",
+      "name": "AWS Solutions Architect Associate (Exam Prep Course)",
+      "issuer": "Udemy",
+      "date": "2024"
+    },
+    {
+      "id": "cert-2",
+      "name": "AWS Cloud Practitioner Essentials",
+      "issuer": "Amazon Web Services (AWS)",
+      "date": "2024"
+    },
+    {
+      "id": "cert-3",
+      "name": "The Complete Node.js Bootcamp (Backend Bootcamp)",
+      "issuer": "Udemy",
+      "date": "2024"
+    },
+    {
+      "id": "cert-4",
+      "name": "Ultimate React Course",
+      "issuer": "Udemy",
+      "date": "2024"
+    },
+    {
+      "id": "cert-5",
+      "name": "Intro to Docker",
+      "issuer": "Udemy",
+      "date": "2025"
+    },
+    {
+      "id": "cert-6",
+      "name": "MongoDB Basics",
+      "issuer": "MongoDB University",
+      "date": "2024"
+    },
+    {
+      "id": "cert-7",
+      "name": "TCS iON National Qualifier Test (NQT) – IT: 72.95% Cognitive, 71.12% Advanced Aptitude",
+      "issuer": "",
+      "date": "Aug 2026"
+    }
+  ],
+  "extracurriculars": [
+    {
+      "id": "ach-1",
+      "organization": "Competitive Programming",
+      "role": "Achievements & Awards",
+      "description": "LeetCode: 415+ problems solved, rating 1500 | Codeforces: 40+ problems solved, max rating 371"
+    },
+    {
+      "id": "ach-2",
+      "organization": "Hackathons",
+      "role": "Achievements & Awards",
+      "description": "CODE AUTOMATA VER. 2.0, CSMIT Panvel (1st Place, 20+ teams), NEXTHACK 2.0 IITM JANAKPURI, DELHI (5th Place, 500+ teams)"
+    },
+    {
+      "id": "ach-3",
+      "organization": "Cultural Secretary",
+      "role": "Achievements & Awards",
+      "description": "College Student Council, Universal College of Engineering"
+    },
+    {
+      "id": "ach-4",
+      "organization": "Languages",
+      "role": "Achievements & Awards",
+      "description": "English, Marathi, Hindi, Japanese (Learning)"
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "institution": "Universal College of Engineering, Mumbai",
+      "degree": "Bachelor of Engineering — Computer Engineering",
+      "startDate": "Aug 2023",
+      "endDate": "Present",
+      "gpa": "9.34 / 10.0"
+    }
+  ]
+}
